@@ -1,0 +1,12 @@
+<div class="task-card" cdkDrag>
+  <strong>{{ task.title }}</strong>
+  <p>{{ task.description }}</p>
+  <div class="priority {{ task.priority?.toLowerCase() }}">{{ task.priority }}</div>
+  <small>📆 Due: {{ task.dueDate | date:'shortDate' }}</small>
+  <small>🕒 Created: {{ task.createdAt | date:'short' }}</small>
+  <div class="task-actions">
+    <!-- replaced emojis with material icons and wired to methods -->
+    <button (click)="onEditTask()"><span class="material-icons">edit</span></button>
+    <button (click)="onDeleteTask()"><span class="material-icons">delete</span></button>
+  </div>
+</div>

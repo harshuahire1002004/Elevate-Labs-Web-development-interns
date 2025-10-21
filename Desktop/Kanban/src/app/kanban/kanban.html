@@ -1,0 +1,77 @@
+<!-- Kanban Header -->
+<div class="kanban-header">
+  <div class="controls left">
+    <button class="add-column-btn" (click)="openColumnForm()">+ Add Column</button>
+  </div>
+  <div class="title">
+    <h1>Kanban Task Manager</h1>
+  </div>
+  <div class="controls right">
+    <div class="total-chip">
+      <span class="material-icons">assignment</span>
+      <span>{{ totalTasks }}</span>
+    </div>
+    <!-- <button class="theme-toggle" (click)="toggleTheme()">
+      <span class="material-icons">{{ isDark ? 'light_mode' : 'dark_mode' }}</span>
+    </button> -->
+  </div>
+</div>
+
+<!-- Add Column Modal -->
+<div *ngIf="showColumnForm" class="column-form-modal">
+  <form (ngSubmit)="saveColumn()" #columnForm="ngForm" class="task-form-content" novalidate>
+    <h2>Add Column</h2>
+    <input [(ngModel)]="newColumnName" name="columnName" placeholder="Enter column name" required>
+    <div class="form-actions">
+      <button type="submit" [disabled]="!columnForm.form.valid">Add</button>
+      <button type="button" (click)="cancelColumnForm()">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<!-- Kanban Board -->
+<div
+  class="kanban-board"
+  cdkDropList
+  [cdkDropListData]="columns"
+  (cdkDropListDropped)="dropColumn($event)"
+  cdkDropListOrientation="horizontal"
+>
+  <div *ngFor="let column of columns" class="kanban-column-wrapper" cdkDrag>
+    <app-column
+      [column]="column"
+      [allColumns]="columns"
+      (removeColumn)="handleColumnDelete($event)"
+      (editColumnName)="handleColumnEdit($event.id, $event.name)"
+      (openTask)="openTaskForm($event.column, $event.task)"
+      (columnChanged)="save()"
+    ></app-column>
+  </div>
+</div>
+
+<!-- Task Modal -->
+<div *ngIf="showTaskForm" class="task-form-modal">
+  <form (ngSubmit)="saveTask()" #taskForm="ngForm" class="task-form-content" novalidate>
+    <h2>{{ isEditingTask ? 'Edit Task' : 'Add Task' }}</h2>
+    <label>Title</label>
+    <input [(ngModel)]="newTask.title" name="title" placeholder="Task Title" required>
+
+    <label>Description</label>
+    <textarea [(ngModel)]="newTask.description" name="desc" placeholder="Description"></textarea>
+
+    <label>Priority</label>
+    <select [(ngModel)]="newTask.priority" name="priority">
+      <option>LOW</option>
+      <option>MEDIUM</option>
+      <option>HIGH</option>
+    </select>
+
+    <label>Due Date</label>
+    <input type="date" [(ngModel)]="newTask.dueDate" name="dueDate">
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="!taskForm.form.valid">{{ isEditingTask ? 'Update' : 'Add' }}</button>
+      <button type="button" (click)="cancelTaskForm()">Cancel</button>
+    </div>
+  </form>
+</div>
