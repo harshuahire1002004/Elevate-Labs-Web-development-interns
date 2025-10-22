@@ -1,0 +1,20 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* Remove default black background of Angular Material snackbar container (MDC) */
+.custom-snackbar.mat-mdc-snack-bar-container {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex;
+  justify-content: flex-end; /* aligns to right, same as horizontalPosition */
+  pointer-events: none; /* allows clicks through if needed */
+}
+
+/* Ensure MDC surface is transparent too */
+.custom-snackbar .mdc-snackbar__surface {
+  background: transparent !important;
+  box-shadow: none !important;
+}

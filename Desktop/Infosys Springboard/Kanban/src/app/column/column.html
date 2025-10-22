@@ -1,0 +1,49 @@
+<div class="kanban-column">
+
+  <!-- Column Header -->
+  <div class="column-header">
+    <h3>{{ column.name }} ({{ column.tasks.length }})</h3>
+    <div class="column-actions">
+      <button (click)="startEditingColumn()">✏️</button>
+      <button (click)="deleteColumn()">🗑️</button>
+    </div>
+  </div>
+
+  <!-- Task List -->
+  <div
+    class="task-list"
+    cdkDropList
+    [id]="'task-list-' + column.id"
+    [cdkDropListData]="column.tasks"
+    (cdkDropListDropped)="drop($event)"
+    [cdkDropListConnectedTo]="getTaskConnectedIds()"
+  >
+    <app-card
+      *ngFor="let task of column.tasks"
+      [task]="task"
+      [columnName]="column.name"
+      cdkDrag
+      (edit)="openTaskForm(task)"
+      (delete)="deleteTask(task.id)">
+    </app-card>
+  </div>
+
+  <!-- Add Task Button -->
+  <div class="add-task-container">
+    <button class="add-task-btn" (click)="openTaskForm()">+ Add Task</button>
+  </div>
+</div>
+
+
+
+<!-- ---------------- Column Edit Modal ---------------- -->
+<div *ngIf="isEditingColumn" class="task-form-modal">
+  <form (ngSubmit)="saveColumnName()" class="task-form-content">
+    <h2>Edit Column</h2>
+    <input [(ngModel)]="editedColumnName" name="columnName" placeholder="Column Name" required>
+    <div class="form-actions">
+      <button type="submit">Update</button>
+      <button type="button" (click)="isEditingColumn = false">Cancel</button>
+    </div>
+  </form>
+</div>

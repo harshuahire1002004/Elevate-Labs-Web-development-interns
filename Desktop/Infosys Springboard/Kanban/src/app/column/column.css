@@ -1,0 +1,372 @@
+/* ============================= */
+/* Column Styles */
+/* ============================= */
+
+/* Individual Columns */
+.kanban-column {
+  background: #fefefe;
+  border-radius: 16px;
+  padding: 18px;
+  flex: 1;
+  min-width: 280px;
+
+  /* ✅ keep a fixed base size when empty */
+  min-height: 500px;   /* adjust as you like */
+  
+  /* ❌ don't restrict max height */
+  /* max-height: 550px; */
+  /* height: 300%; */
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+ gap: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  border: 1px solid #f3f4f6;
+  transition: all 0.3s ease;
+}
+
+.task-list {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  /* ✅ allow column to expand when tasks increase */
+  overflow-y: visible;
+}
+
+.kanban-column:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.15);
+}
+
+
+
+/* ============================= */
+/* Column Header (Pill Style) */
+/* ============================= */
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--mat-sys-primary-container);
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid #bfdbfe;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  margin-bottom: 16px;
+  gap: 10px;
+}
+.column-header h3 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--mat-sys-on-primary-container);
+  flex-grow: 1;
+  text-align: center;
+}
+.count-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+  font-weight: 700;
+  font-size: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+/* Title inside header */
+.column-header h3 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #1e40af;
+  flex-grow: 1;
+  text-align: center;  /* keeps it centered */
+}
+
+/* Column Actions inside same pill */
+.column-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.column-actions button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.column-actions button:hover {
+  transform: scale(1.2);
+  color: #2563eb;
+}
+
+/* ============================= */
+/* Add Task Button (already good) */
+/* ============================= */
+.add-task-btn {
+  margin-top: 20px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  text-transform: uppercase;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;           /* makes button wide */
+}
+
+.add-task-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+}
+
+/* ============================= */
+/* Task Form Modal Overlay */
+/* ============================= */
+.task-form-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.65); /* darker glassy overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.5s ease;
+  backdrop-filter: blur(10px); /* frosted glass */
+}
+
+/* ============================= */
+/* Task Form Content */
+/* ============================= */
+.task-form-content {
+  background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+  padding: 40px;
+  border-radius: 22px;
+  width: 500px;
+  max-width: 95vw;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: slideUp 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradient top bar */
+.task-form-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, #3b82f6, #6366f1, #9333ea);
+  background-size: 300% 100%;
+  animation: gradientSlide 5s linear infinite;
+}
+
+/* ============================= */
+/* Form Heading */
+/* ============================= */
+.task-form-content h2 {
+  margin: 0 0 18px 0;
+  font-size: 28px;
+  font-weight: 800;
+  text-align: center;
+  color: #1e40af;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #2563eb, #4f46e5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ============================= */
+/* Form Labels */
+/* ============================= */
+.task-form-content label {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #1e293b;
+  display: block;
+  letter-spacing: 0.3px;
+}
+
+/* ============================= */
+/* Form Inputs, Textarea, Select */
+/* ============================= */
+.task-form-content input,
+.task-form-content textarea,
+.task-form-content select,
+.task-form-modal input,
+.task-form-modal textarea,
+.task-form-modal select {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.8px solid #d1d5db;
+  font-size: 15px;
+  background: #f9fafb;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+  color: #0f172a;
+  box-sizing: border-box;
+}
+
+.task-form-content input:focus,
+.task-form-content textarea:focus,
+.task-form-content select:focus,
+.task-form-modal input:focus,
+.task-form-modal textarea:focus,
+.task-form-modal select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.35);
+  transform: scale(1.02);
+}
+
+.task-form-content textarea,
+.task-form-modal textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Add floating glow on hover */
+.task-form-content input:hover,
+.task-form-content textarea:hover,
+.task-form-content select:hover,
+.task-form-modal input:hover,
+.task-form-modal textarea:hover,
+.task-form-modal select:hover {
+  border-color: #6366f1;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.15);
+}
+
+/* ============================= */
+/* Form Actions */
+/* ============================= */
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+/* Add / Update Button */
+.form-actions button[type="submit"] {
+  background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+  color: #fff;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 6px 18px rgba(59, 130, 246, 0.4);
+  letter-spacing: 0.5px;
+}
+
+.form-actions button[type="submit"]:hover {
+  background: linear-gradient(135deg, #0891b2 0%, #2563eb 100%);
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.6);
+}
+
+/* Cancel Button */
+.form-actions button[type="button"] {
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  color: #fff;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 6px 18px rgba(244, 63, 94, 0.4);
+}
+
+.form-actions button[type="button"]:hover {
+  background: linear-gradient(135deg, #be123c 0%, #9f1239 100%);
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(190, 18, 60, 0.6);
+}
+
+/* ============================= */
+/* Animations */
+/* ============================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes gradientSlide {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* ============================= */
+/* Responsive Design for Column */
+/* ============================= */
+@media (max-width: 576px) {
+  .task-form-content {
+    width: 95%;
+    padding: 24px;
+    border-radius: 16px;
+    gap: 14px;
+  }
+
+  .task-form-content h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .task-form-content input,
+  .task-form-content textarea,
+  .task-form-content select {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .form-actions button[type="submit"],
+  .form-actions button[type="button"] {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) and (min-width: 577px) {
+  .task-form-content {
+    width: 80%;
+    padding: 28px;
+  }
+}
